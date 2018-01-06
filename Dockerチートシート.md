@@ -1,0 +1,12 @@
+ - Q,dockerをbuildしたい。 
+   - A,`docker-compose build`
+ - Q,dockerをrunしたい。
+   - A,`docker-compose up -d`(-dはデーモン挙動)
+ - Q,dockerのbuildImageを消したい
+   - A,`docker rm -f #{image_id}`(image_idは`docker ps -a`のCONTAINER ID)
+ - Q,dockerのコンテナにアクセスしたい
+   - A,`docker exec -it #{image_name} bash`(image_nameは`docker-compose ps`を参照)
+ - Q,dbのデータをリセットしたい
+   - A,`docker volume rm poem_db_data`（dockerのbuildImageを消してから実行）
+ - Q,logが見たい
+   - A,`docker-compose logs #{image_name}`(ここのimage_nameは`docker-compose ps`のアンダーバー間のnameなので注意)
